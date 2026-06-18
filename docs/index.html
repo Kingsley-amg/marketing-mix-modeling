@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Marketing Mix Modeling — Channel ROI & Budget Optimisation</title>
-<meta name="description" content="An MMM that measures marketing channel ROI and optimises budget allocation. Python."/>
+<meta name="description" content="An MMM that measures marketing channel ROI and optimises budget allocation, explained step by step. Python."/>
 <meta property="og:title" content="Marketing Mix Modeling — Channel ROI & Budget Optimisation"/>
 <meta property="og:description" content="Adstock + saturation + regression to measure channel ROI and reallocate budget for +6% revenue. Python."/>
 <meta property="og:image" content="https://kingsley-amg.github.io/marketing-mix-modeling/img/03_roi_validation.png"/>
@@ -9,48 +9,78 @@
 <style>
 :root{--ink:#1f2a44;--bg:#f6f8fb;--card:#fff;--line:#e5e9f0;--muted:#5b6573;--acc:#d1495b}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
-header{background:var(--ink);color:#fff;padding:34px 28px}
-header h1{font-size:23px} header p{color:#aeb8c4;margin-top:6px;font-size:14px;max-width:760px}
-.wrap{max-width:1000px;margin:0 auto;padding:24px}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:8px 0 22px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:var(--ink);color:#fff;padding:36px 28px}
+header h1{font-size:24px} header p{color:#aeb8c4;margin-top:8px;font-size:14.5px;max-width:780px}
+.wrap{max-width:920px;margin:0 auto;padding:26px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:6px 0 26px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
-.kpi .v{font-size:23px;font-weight:800;color:var(--acc)} .kpi .t{font-size:12px;color:var(--muted);margin-top:4px}
-h2{font-size:18px;margin:26px 0 6px} p.lead{color:#33414f;margin-bottom:10px}
+.kpi .v{font-size:22px;font-weight:800;color:var(--acc)} .kpi .t{font-size:12px;color:var(--muted);margin-top:4px}
+h2{font-size:19px;margin:30px 0 8px;padding-top:6px}
+.box{background:#eef3f8;border-left:4px solid var(--acc);border-radius:8px;padding:14px 16px;margin:14px 0}
+.box h3{font-size:14px;margin-bottom:4px}
+p{margin:8px 0;color:#2c3744} p.shows{margin:6px 0} p.means{margin:6px 0 4px;color:#1f2a44}
 figure{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:14px 0}
-figure img{width:100%;border-radius:6px} figcaption{font-size:12.5px;color:var(--muted);margin-top:8px;text-align:center}
-ul{margin:8px 0 8px 20px} li{margin:5px 0}
-footer{color:var(--muted);font-size:13px;text-align:center;padding:24px}
-a{color:var(--acc)} @media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+figure img{width:100%;border-radius:6px} figcaption{font-size:12px;color:var(--muted);margin-top:8px;text-align:center}
+ul{margin:8px 0 8px 22px} li{margin:6px 0}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:26px} a{color:var(--acc)}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
 </style></head><body>
 <header><div class="wrap" style="padding:0">
-<h1>Marketing Mix Modeling: channel ROI &amp; budget optimisation</h1>
-<p>An MMM (adstock + saturation + regression) that measures what each marketing channel returns and recommends how to reallocate the budget. Built in Python by Kingsley Amegah.</p>
+<h1>Marketing Mix Modeling: which channels actually pay off?</h1>
+<p>A step-by-step analysis that measures the return on every marketing channel and shows how to shift the budget to earn more — without spending more. Built in Python by Kingsley Amegah.</p>
 </div></header>
 <div class="wrap">
+
 <div class="kpis">
-<div class="kpi"><div class="v">R² 0.96</div><div class="t">model fit</div></div>
-<div class="kpi"><div class="v">~22%</div><div class="t">ROI error vs ground truth</div></div>
-<div class="kpi"><div class="v">4.2× / 1.9×</div><div class="t">best (email) vs worst (social) ROI</div></div>
-<div class="kpi"><div class="v">+5.6%</div><div class="t">revenue from reallocation, same budget</div></div>
+<div class="kpi"><div class="v">R&sup2; 0.96</div><div class="t">how well the model fits sales</div></div>
+<div class="kpi"><div class="v">~22%</div><div class="t">error vs. the true answer</div></div>
+<div class="kpi"><div class="v">4.2&times;</div><div class="t">best channel ROI (email)</div></div>
+<div class="kpi"><div class="v">+5.6%</div><div class="t">more revenue, same budget</div></div>
 </div>
-<h2>The problem</h2>
-<p class="lead">Where should the next marketing dollar go? Last-click attribution over-credits lower-funnel channels and ignores carryover and diminishing returns. This MMM gives one comparable measure of each channel's incremental ROI, then optimises the budget.</p>
-<h2>Does the model work? (validated against ground truth)</h2>
-<p class="lead">Using simulated data with known effects, the model recovers each channel's true ROI in the correct rank order, within about 22%.</p>
-<figure><img src="img/03_roi_validation.png"><figcaption>Estimated vs. true ROI by channel.</figcaption></figure>
-<figure><img src="img/01_fit.png"><figcaption>Model fit to weekly revenue (R² 0.96).</figcaption></figure>
-<figure><img src="img/02_decomposition.png"><figcaption>Revenue decomposed into baseline, controls and each channel.</figcaption></figure>
-<h2>Diminishing returns</h2>
-<figure><img src="img/04_response_curves.png"><figcaption>Saturation curves; dots mark current average spend (TV/social are near flat).</figcaption></figure>
-<h2>Recommendation</h2>
-<p class="lead">Hold the budget fixed but move it from saturated, lower-ROI channels (TV, social) into higher-ROI ones (search, email):</p>
-<figure><img src="img/05_budget_reallocation.png"><figcaption>Current vs. optimised weekly allocation — projected +5.6% revenue at no extra cost.</figcaption></figure>
+
+<h2>The problem, in one line</h2>
+<p>A company spends on several marketing channels — TV, search, social and email — but cannot clearly say which ones actually generate sales, or how much to spend on each. The popular shortcut, giving credit to whatever channel a customer clicked last, is misleading: it ignores that advertising keeps working for weeks (carryover) and that each channel eventually saturates (the tenth ad does far less than the first).</p>
+
+<h2>What I did (in plain English)</h2>
+<p>A <b>Marketing Mix Model</b> works like this. For each channel I first reshape its weekly spend to reflect two real-world effects: <b>adstock</b> (this week's adverts still drive sales next week) and <b>saturation</b> (extra spend brings smaller and smaller returns). I then use a regression to explain weekly revenue from a baseline, seasonality, price, and these reshaped channels. The regression tells me how much revenue each channel contributed, which I divide by what it cost to get a <b>return on investment (ROI)</b> per channel. Finally, an optimiser searches for the budget split that would have produced the most revenue.</p>
+<div class="box"><h3>Why you can trust the numbers</h3><p>Real companies don't publish their spend-and-sales data, so I built a realistic dataset where I <b>set the true ROI of each channel myself</b>. That means I can check the model against the right answer — something most marketing analyses can't do. The model recovered the true ROIs in the correct order and within about 22%.</p></div>
+
+<h2>1. The model explains weekly sales</h2>
+<figure><img src="img/01_fit.png"><figcaption>1. The model explains weekly sales</figcaption></figure>
+<p class="shows"><b>What this shows.</b> The dark line is the company's actual weekly revenue; the red line is what the model predicts from baseline, seasonality, price and the four marketing channels.</p>
+<p class="means"><b>What it means.</b> The two lines track closely (R&sup2; = 0.96), so the model captures what drives sales and can be trusted to break revenue down by source.</p>
+
+<h2>2. Where revenue comes from</h2>
+<figure><img src="img/02_decomposition.png"><figcaption>2. Where revenue comes from</figcaption></figure>
+<p class="shows"><b>What this shows.</b> The same revenue, now split into its sources: a baseline (sales that would happen anyway), and the slice each marketing channel adds on top, week by week.</p>
+<p class="means"><b>What it means.</b> Most revenue is baseline demand; marketing adds a meaningful, measurable layer. This is what lets us value each channel separately instead of guessing.</p>
+
+<h2>3. The model recovers the true ROI</h2>
+<figure><img src="img/03_roi_validation.png"><figcaption>3. The model recovers the true ROI</figcaption></figure>
+<p class="shows"><b>What this shows.</b> For each channel, the grey bar is the true return per dollar (which I know, because I built the data) and the red bar is the model's estimate.</p>
+<p class="means"><b>What it means.</b> The estimates land in the correct order and within ~22% of the truth. Email and search are the most efficient channels; social the least. This validation is the evidence that the method works.</p>
+
+<h2>4. Diminishing returns by channel</h2>
+<figure><img src="img/04_response_curves.png"><figcaption>4. Diminishing returns by channel</figcaption></figure>
+<p class="shows"><b>What this shows.</b> Each curve shows the extra revenue a channel produces as its weekly spend rises; the dot marks where the channel currently spends.</p>
+<p class="means"><b>What it means.</b> The curves bend and flatten — classic diminishing returns. TV and social already sit on the flat part (extra spend buys little), while search and email still have room to grow. That gap is the opportunity.</p>
+
+<h2>5. The recommendation: move the budget</h2>
+<figure><img src="img/05_budget_reallocation.png"><figcaption>5. The recommendation: move the budget</figcaption></figure>
+<p class="shows"><b>What this shows.</b> Grey is today's average weekly spend per channel; green is the optimiser's recommended split — same total budget, just allocated differently.</p>
+<p class="means"><b>What it means.</b> Shifting money out of saturated TV and social (TV $204&rarr;$186, social $144&rarr;$48) and into search and email (search $96&rarr;$182, email $48&rarr;$75) is projected to lift revenue by about 5.6% at no extra cost.</p>
+
+<h2>Recommendations</h2>
 <ul>
-<li>Shift spend from TV and social toward search and email.</li>
-<li>Stop over-investing where the response curve has flattened.</li>
-<li>Validate the reallocation with a geo/holdout experiment before full roll-out.</li>
+<li><b>Reallocate, don't just spend more:</b> move budget from TV and social to search and email for an estimated +5.6% revenue.</li>
+<li><b>Stop over-investing</b> in channels whose response curve has flattened.</li>
+<li><b>Validate before rolling out</b> with a geo or holdout experiment — model estimates carry uncertainty.</li>
 </ul>
+
+<h2>Honest limitations</h2>
+<p>MMM estimates are uncertain (here about 22% off the truth) and depend on including the right channels and controls. Correlated spending across channels makes effects harder to separate. The carryover and saturation shapes are assumptions. This project uses simulated data with known effects specifically so the method can be validated end to end.</p>
+
 </div>
 <footer>Built by Kingsley Amegah · Python (adstock + saturation + regression + optimisation) · <a href="https://github.com/Kingsley-amg/marketing-mix-modeling">Code &amp; full report on GitHub</a></footer>
 </body></html>
