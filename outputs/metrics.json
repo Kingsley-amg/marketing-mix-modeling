@@ -1,0 +1,30 @@
+{
+  "model_r2": 0.956,
+  "roi_estimated": {
+    "tv": 2.56,
+    "search": 3.7,
+    "social": 1.94,
+    "email": 4.23
+  },
+  "roi_true": {
+    "tv": 3.2,
+    "search": 4.17,
+    "social": 3.09,
+    "email": 5.25
+  },
+  "roi_mean_abs_pct_error": 0.22,
+  "budget_total_weekly": 492,
+  "alloc_current": {
+    "tv": 204,
+    "search": 96,
+    "social": 144,
+    "email": 48
+  },
+  "alloc_optimised": {
+    "tv": 186,
+    "search": 182,
+    "social": 48,
+    "email": 75
+  },
+  "predicted_revenue_uplift_same_budget": 0.056
+}

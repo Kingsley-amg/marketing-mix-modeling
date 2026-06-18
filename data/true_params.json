@@ -1,0 +1,26 @@
+{
+  "tv": {
+    "roi": 3.2,
+    "decay": 0.5,
+    "total_contribution": 102491,
+    "total_spend": 32073
+  },
+  "search": {
+    "roi": 4.17,
+    "decay": 0.2,
+    "total_contribution": 62863,
+    "total_spend": 15073
+  },
+  "social": {
+    "roi": 3.09,
+    "decay": 0.4,
+    "total_contribution": 69787,
+    "total_spend": 22552
+  },
+  "email": {
+    "roi": 5.25,
+    "decay": 0.3,
+    "total_contribution": 39319,
+    "total_spend": 7486
+  }
+}
