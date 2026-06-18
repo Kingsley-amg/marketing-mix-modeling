@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Marketing Mix Modeling — Channel ROI & Budget Optimisation</title>
+<title>Marketing Mix Modeling, Channel ROI & Budget Optimisation</title>
 <meta name="description" content="An MMM that measures marketing channel ROI and optimises budget allocation, explained step by step. Python."/>
-<meta property="og:title" content="Marketing Mix Modeling — Channel ROI & Budget Optimisation"/>
+<meta property="og:title" content="Marketing Mix Modeling, Channel ROI & Budget Optimisation"/>
 <meta property="og:description" content="Adstock + saturation + regression to measure channel ROI and reallocate budget for +6% revenue. Python."/>
 <meta property="og:image" content="https://kingsley-amg.github.io/marketing-mix-modeling/img/03_roi_validation.png"/>
 <meta name="twitter:card" content="summary_large_image"/>
@@ -28,7 +28,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:26px} a{color
 </style></head><body>
 <header><div class="wrap" style="padding:0">
 <h1>Marketing Mix Modeling: which channels actually pay off?</h1>
-<p>A step-by-step analysis that measures the return on every marketing channel and shows how to shift the budget to earn more — without spending more. Built in Python by Kingsley Amegah.</p>
+<p>A step-by-step analysis that measures the return on every marketing channel and shows how to shift the budget to earn more, without spending more. Built in Python by Kingsley Amegah.</p>
 </div></header>
 <div class="wrap">
 
@@ -40,11 +40,11 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:26px} a{color
 </div>
 
 <h2>The problem, in one line</h2>
-<p>A company spends on several marketing channels — TV, search, social and email — but cannot clearly say which ones actually generate sales, or how much to spend on each. The popular shortcut, giving credit to whatever channel a customer clicked last, is misleading: it ignores that advertising keeps working for weeks (carryover) and that each channel eventually saturates (the tenth ad does far less than the first).</p>
+<p>A company spends on several marketing channels, TV, search, social and email, but cannot clearly say which ones actually generate sales, or how much to spend on each. The popular shortcut, giving credit to whatever channel a customer clicked last, is misleading: it ignores that advertising keeps working for weeks (carryover) and that each channel eventually saturates (the tenth ad does far less than the first).</p>
 
 <h2>What I did (in plain English)</h2>
 <p>A <b>Marketing Mix Model</b> works like this. For each channel I first reshape its weekly spend to reflect two real-world effects: <b>adstock</b> (this week's adverts still drive sales next week) and <b>saturation</b> (extra spend brings smaller and smaller returns). I then use a regression to explain weekly revenue from a baseline, seasonality, price, and these reshaped channels. The regression tells me how much revenue each channel contributed, which I divide by what it cost to get a <b>return on investment (ROI)</b> per channel. Finally, an optimiser searches for the budget split that would have produced the most revenue.</p>
-<div class="box"><h3>Why you can trust the numbers</h3><p>Real companies don't publish their spend-and-sales data, so I built a realistic dataset where I <b>set the true ROI of each channel myself</b>. That means I can check the model against the right answer — something most marketing analyses can't do. The model recovered the true ROIs in the correct order and within about 22%.</p></div>
+<div class="box"><h3>Why you can trust the numbers</h3><p>Real companies don't publish their spend-and-sales data, so I built a realistic dataset where I <b>set the true ROI of each channel myself</b>. That means I can check the model against the right answer, something most marketing analyses can't do. The model recovered the true ROIs in the correct order and within about 22%.</p></div>
 
 <h2>1. The model explains weekly sales</h2>
 <figure><img src="img/01_fit.png"><figcaption>1. The model explains weekly sales</figcaption></figure>
@@ -64,18 +64,18 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:26px} a{color
 <h2>4. Diminishing returns by channel</h2>
 <figure><img src="img/04_response_curves.png"><figcaption>4. Diminishing returns by channel</figcaption></figure>
 <p class="shows"><b>What this shows.</b> Each curve shows the extra revenue a channel produces as its weekly spend rises; the dot marks where the channel currently spends.</p>
-<p class="means"><b>What it means.</b> The curves bend and flatten — classic diminishing returns. TV and social already sit on the flat part (extra spend buys little), while search and email still have room to grow. That gap is the opportunity.</p>
+<p class="means"><b>What it means.</b> The curves bend and flatten, classic diminishing returns. TV and social already sit on the flat part (extra spend buys little), while search and email still have room to grow. That gap is the opportunity.</p>
 
 <h2>5. The recommendation: move the budget</h2>
 <figure><img src="img/05_budget_reallocation.png"><figcaption>5. The recommendation: move the budget</figcaption></figure>
-<p class="shows"><b>What this shows.</b> Grey is today's average weekly spend per channel; green is the optimiser's recommended split — same total budget, just allocated differently.</p>
+<p class="shows"><b>What this shows.</b> Grey is today's average weekly spend per channel; green is the optimiser's recommended split, same total budget, just allocated differently.</p>
 <p class="means"><b>What it means.</b> Shifting money out of saturated TV and social (TV $204&rarr;$186, social $144&rarr;$48) and into search and email (search $96&rarr;$182, email $48&rarr;$75) is projected to lift revenue by about 5.6% at no extra cost.</p>
 
 <h2>Recommendations</h2>
 <ul>
 <li><b>Reallocate, don't just spend more:</b> move budget from TV and social to search and email for an estimated +5.6% revenue.</li>
 <li><b>Stop over-investing</b> in channels whose response curve has flattened.</li>
-<li><b>Validate before rolling out</b> with a geo or holdout experiment — model estimates carry uncertainty.</li>
+<li><b>Validate before rolling out</b> with a geo or holdout experiment, model estimates carry uncertainty.</li>
 </ul>
 
 <h2>Honest limitations</h2>

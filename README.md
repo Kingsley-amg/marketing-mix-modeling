@@ -1,7 +1,7 @@
-# Marketing Mix Modeling — Channel ROI & Budget Optimisation
+# Marketing Mix Modeling, Channel ROI & Budget Optimisation
 
 A **Marketing Mix Model (MMM)** that measures the return on investment of each
-marketing channel and recommends how to reallocate the budget — built in
+marketing channel and recommends how to reallocate the budget, built in
 **Python** (adstock + saturation + regression + constrained optimisation).
 
 > Validated against known ground truth, the model **recovers each channel's true
@@ -17,13 +17,13 @@ marketing channel and recommends how to reallocate the budget — built in
 Where should the next marketing dollar go? Last-click attribution over-credits
 lower-funnel channels and ignores **carryover (adstock)** and **diminishing
 returns (saturation)**. The business needs one comparable measure of each
-channel's incremental ROI — and a concrete budget recommendation.
+channel's incremental ROI, and a concrete budget recommendation.
 
 ## 🔬 Method
 - **Adstock** (geometric carryover) + **log saturation** per channel, hyperparameters chosen by validation R².
 - **Bounded least-squares regression** (media effects constrained non-negative) decomposes weekly revenue into baseline, controls (trend, seasonality, price) and per-channel contributions → **ROI**.
 - **Constrained optimiser** reallocates a fixed budget to maximise predicted revenue.
-- **Validation:** because channel-level spend+revenue data is rarely public, the project uses a realistic dataset with **known ground-truth effects**, so the recovered ROIs can be checked against the truth — a step most MMM demos skip.
+- **Validation:** because channel-level spend+revenue data is rarely public, the project uses a realistic dataset with **known ground-truth effects**, so the recovered ROIs can be checked against the truth, a step most MMM demos skip.
 
 ## 🔑 Results & recommendation
 - Model fit **R² 0.96**; ROI recovered in correct order, ~22% mean error.
@@ -58,4 +58,4 @@ MMM should be calibrated with experiments.
 Python · pandas · scikit-learn · scipy (optimisation) · matplotlib
 
 ## 👤 Author
-**Kingsley Amegah** — Data Scientist · GitHub: [@Kingsley-amg](https://github.com/Kingsley-amg)
+**Kingsley Amegah**, Data Scientist · GitHub: [@Kingsley-amg](https://github.com/Kingsley-amg)
